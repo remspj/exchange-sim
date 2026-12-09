@@ -15,7 +15,6 @@ const std::filesystem::path data_path =
     // src/lob/read_csv.cpp -> <project root>/data
     std::filesystem::path(__FILE__).parent_path().parent_path().parent_path() /
     "data";
-} // namespace
 
 std::vector<std::string> _split_line(const std::string &line) {
     std::vector<std::string> fields;
@@ -148,6 +147,8 @@ _parse_market_order(const std::vector<std::string> &fields,
     return order;
 }
 
+} // namespace
+
 ReadResult read_lo(const std::string &lob_name) {
     auto row_results = _read_csv(lob_name, "lo");
     if (!row_results) {
@@ -172,7 +173,7 @@ ReadResult read_lo(const std::string &lob_name) {
 }
 
 ReadResult read_mo(const std::string &lob_name) {
-    auto row_results = _read_csv(lob_name, "lo");
+    auto row_results = _read_csv(lob_name, "mo");
     if (!row_results) {
         return std::unexpected{ReadError{row_results.error()}};
     }
@@ -192,4 +193,8 @@ ReadResult read_mo(const std::string &lob_name) {
     }
 
     return orders;
+}
+
+Orders read_lob(const std::string &lob_name) {
+    auto limit_orders = read_lo(lob_name);
 }

@@ -1,28 +1,18 @@
+#include <exchange_sim/lob/match.hpp>
+#include <exchange_sim/lob/order.hpp>
 #include <exchange_sim/lob/read_csv.hpp>
-#include <print>
 
 int main() {
-    auto result = read_lo("lob-1");
+    // load OB
+    auto lob = read_lob("lob-1");
+    print_orders(lob);
 
-    if (!result) {
-        std::println(stderr, "{}", to_string(result.error()));
-        return 1;
-    }
+    // match market order
+    MarketOrder order = {.order_id = 1000000005,
+                         .timestamp_ms = 1782303011006,
+                         .side = Side::Buy,
+                         .quantity = 1};
 
-    for (const auto &order : *result) {
-        std::visit(
-            overloaded{
-                [](const LimitOrder &o) {
-                    std::println("{},{},{},{},{}", o.order_id, o.timestamp_ms,
-                                 o.side == Side::Buy ? "Buy" : "Sell",
-                                 o.limit_price, o.quantity);
-                },
-                [](const MarketOrder &o) {
-                    std::println("{},{},{},{}", o.order_id, o.timestamp_ms,
-                                 o.side == Side::Buy ? "Buy" : "Sell",
-                                 o.quantity);
-                },
-            },
-            order);
-    }
+    auto execution_orders = match_market_order(lob, order);
+    print_execution_orders(execution_orders);
 }
