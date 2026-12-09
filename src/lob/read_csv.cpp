@@ -196,5 +196,14 @@ ReadResult read_mo(const std::string &lob_name) {
 }
 
 Orders read_lob(const std::string &lob_name) {
+    Orders orders;
+
     auto limit_orders = read_lo(lob_name);
+    if (limit_orders) {
+        for (const auto &order : *limit_orders) {
+            orders.emplace_back(order);
+        }
+    }
+
+    return orders;
 }
