@@ -4,9 +4,9 @@ project(exchange_sim LANGUAGES CXX)
 add_executable(
     exchange_sim
     src/main.cpp
-    src/lob/match.cpp
-    src/lob/order.cpp
-    src/lob/read_csv.cpp
+    src/order/match.cpp
+    src/order/order.cpp
+    src/order/read_csv.cpp
 )
 
 target_include_directories(
