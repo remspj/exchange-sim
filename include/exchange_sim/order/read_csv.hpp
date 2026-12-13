@@ -1,6 +1,6 @@
 #pragma once
 
-#include <exchange_sim/lob/order.hpp>
+#include <exchange_sim/order/order.hpp>
 
 #include <expected>
 #include <filesystem>

@@ -1,10 +1,9 @@
 #pragma once
 
-#include <cstdint>
-
 #include <exchange_sim/order/_concept.hpp>
 #include <exchange_sim/order/_side.hpp>
 
+#include <cstdint>
 #include <format>
 #include <string>
 
@@ -15,7 +14,7 @@ struct LimitOrder {
     double limit_price;
     std::uint64_t quantity;
 
-    std::string LimitOrder::to_string() const {
+    std::string to_string() const {
         return std::format(
             "LimitOrder(id={} timestamp={} side={} limit_price={} qty={})",
             order_id, timestamp_ms, side, limit_price, quantity);
