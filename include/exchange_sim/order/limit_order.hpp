@@ -1,11 +1,11 @@
 #pragma once
 
-#include <exchange_sim/order/_concept.hpp>
-#include <exchange_sim/order/_side.hpp>
-
 #include <cstdint>
 #include <format>
 #include <string>
+
+#include <exchange_sim/order/_concept.hpp>
+#include <exchange_sim/order/_side.hpp>
 
 struct LimitOrder {
     std::uint64_t order_id;

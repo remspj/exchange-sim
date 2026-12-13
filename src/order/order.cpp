@@ -1,8 +1,8 @@
+#include <print>
+
 #include <exchange_sim/order/execution_order.hpp>
 #include <exchange_sim/order/order.hpp>
 #include <exchange_sim/order/read_csv.hpp>
-
-#include <print>
 
 void print_orders(const Orders orders) {
     for (const auto &order : orders) {

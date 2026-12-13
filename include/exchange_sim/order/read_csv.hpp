@@ -1,12 +1,12 @@
 #pragma once
 
-#include <exchange_sim/order/order.hpp>
-
 #include <expected>
 #include <filesystem>
 #include <format>
 #include <string>
 #include <variant>
+
+#include <exchange_sim/order/order.hpp>
 
 // Bundles several lambdas into one callable, for use with std::visit.
 template <class... Fs> struct overloaded : Fs... {

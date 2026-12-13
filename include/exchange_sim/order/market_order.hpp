@@ -13,8 +13,7 @@ struct MarketOrder {
     std::uint64_t quantity;
 
     std::string to_string() const {
-        return std::format(
-            "MarketOrder(id={} timestamp={} side={} qty={})",
-            order_id, timestamp_ms, side, quantity);
+        return std::format("MarketOrder(id={} timestamp={} side={} qty={})",
+                           order_id, timestamp_ms, side, quantity);
     }
 };

@@ -1,6 +1,3 @@
-#include <exchange_sim/order/order.hpp>
-#include <exchange_sim/order/read_csv.hpp>
-
 #include <charconv>
 #include <expected>
 #include <filesystem>
@@ -9,6 +6,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
+#include <exchange_sim/order/order.hpp>
+#include <exchange_sim/order/read_csv.hpp>
 
 namespace {
 const std::filesystem::path data_path =
