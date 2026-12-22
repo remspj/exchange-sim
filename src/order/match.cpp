@@ -8,6 +8,17 @@
 namespace {
 ExecutionOrders _match_market_order_buy(OrderBook book, MarketOrder order) {
     ExecutionOrders fills;
+
+    for (int i=0; i<book.sells.size(); i++) {
+        
+    }
+
+    if (order.quantity != 0) {
+        for (int i=0; i<book.buys.size()) {
+            if book.buys[i].
+        }
+    }
+
     return fills;
 }
 
