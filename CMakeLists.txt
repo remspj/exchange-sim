@@ -6,6 +6,7 @@ add_executable(
     src/main.cpp
     src/order/match.cpp
     src/order/order.cpp
+    src/order/order_book.cpp
     src/order/read_csv.cpp
 )
 
